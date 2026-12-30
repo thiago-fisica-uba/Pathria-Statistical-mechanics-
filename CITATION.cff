@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Computer simulations in statistical mechanics: solutions to Chapter 16 of Pathria & Beale"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: "San Martin"
+    given-names: "Maria Candelaria"
+  - family-names: "Corte"
+    given-names: "Thiago"
+references:
+  - type: book
+    title: "Statistical Mechanics"
+    edition: "3rd"
+    authors:
+      - family-names: "Pathria"
+        given-names: "R. K."
+      - family-names: "Beale"
+        given-names: "Paul D."
+    publisher:
+      name: "Academic Press"
+    year: 2011
+    isbn: "9780123821881"

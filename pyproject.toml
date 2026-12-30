@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pathria16"
+version = "1.0.0"
+description = "Monte Carlo and molecular dynamics solutions to Chapter 16 of Pathria & Beale, Statistical Mechanics (3rd ed.)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Maria Candelaria San Martin" }, { name = "Thiago Corte" }]
+dependencies = ["numpy", "scipy", "numba", "matplotlib", "gmpy2"]
+
+[project.optional-dependencies]
+dev = ["jupyterlab", "nbclient", "nbformat", "pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]
+ignore = ["E501", "B905"]  # line length is left to the formatter; zip() lengths are fixed by construction
