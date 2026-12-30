@@ -78,7 +78,7 @@ Each notebook takes between 20 seconds and about five minutes on one core, and a
 
 ## Conventions
 
-Reduced units are used everywhere: $k=1$, $J=1$ for the lattice models, $D$ and $\varepsilon$ as units of length and energy for the fluids. Error bars are one standard deviation. They include the correlation time as in eq. (16.1.2) of the book, or come from a block jackknife or from independent runs, and each notebook says which. "$\chi^2$ per point" is the mean squared deviation in units of the error with no fitted parameters, so a correct simulation should give values around 1.
+Reduced units are used everywhere: $k=1$, $J=1$ for the lattice models, $D$ and $\varepsilon$ as units of length and energy for the fluids. Error bars are one standard deviation. They include the correlation time as in eq. (16.1.2) of the book, or come from a block jackknife or from independent runs, and each notebook says which. The $\chi^2$ per point is the mean squared deviation in units of the error with no fitted parameters, so a correct simulation should give values around 1.
 
 Every notebook uses fixed random seeds, and running it again with the versions of `requirements.txt` on the same kind of machine gives the same numbers. With other versions or processors the last digits of the floating point operations can change. Trajectories then diverge, and the averages agree only within the error bars.
 
