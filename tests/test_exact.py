@@ -78,8 +78,11 @@ def test_density_of_states_and_kaufman_agree():
 def test_onsager_is_the_limit_of_kaufman():
     for t in (1.8, 3.0):
         assert exact.onsager(t) == pytest.approx(exact.kaufman(t, 128, 128), rel=1e-6)
-    # u(Tc) = -sqrt(2) J
-    assert exact.onsager(exact.ISING_TC * (1 + 1e-9))[0] == pytest.approx(-np.sqrt(2), abs=1e-6)
+    # u(Tc) = -sqrt(2) J, approached from both sides
+    for shift in (-1e-9, -1e-12, 1e-12, 1e-9):
+        u, c = exact.onsager(exact.ISING_TC * (1 + shift))
+        assert u == pytest.approx(-np.sqrt(2), abs=1e-6)
+        assert np.isfinite(c)
 
 
 @pytest.mark.parametrize("t", [0.6, 1.0, 3.0])

@@ -8,8 +8,7 @@ from math import lgamma
 
 import gmpy2
 import numpy as np
-from scipy.integrate import quad
-from scipy.special import ellipk, ive
+from scipy.special import ellipe, ellipkm1, ive
 
 ISING_TC = 2.0 / np.log(1.0 + np.sqrt(2.0))
 
@@ -144,30 +143,24 @@ def xy_chain_g(r, temperature, n_spins=None):
 
 
 def onsager(temperature):
-    """Energy and specific heat per spin of the infinite square lattice."""
+    """Energy and specific heat per spin of the infinite square lattice.
 
-    def energy(k):
-        kappa = 2.0 * np.sinh(2 * k) / np.cosh(2 * k) ** 2
-        # ellipk takes the parameter m = kappa^2
-        return -(1.0 / np.tanh(2 * k)) * (
-            1.0 + 2.0 / np.pi * (2.0 * np.tanh(2 * k) ** 2 - 1.0) * ellipk(kappa**2)
-        )
-
-    def one(t):
-        k = 1.0 / t
-        q = 2.0 * np.sinh(2 * k) / np.cosh(2 * k) ** 2
-        qp = 2.0 * np.tanh(2 * k) ** 2 - 1.0
-        ell_e = quad(lambda p: np.sqrt(1 - (q * np.sin(p)) ** 2), 0, np.pi / 2)[0]
-        c = (
-            2.0
-            / np.pi
-            * (k / np.tanh(2 * k)) ** 2
-            * (2 * ellipk(q**2) - 2 * ell_e - (1 - qp) * (np.pi / 2 + qp * ellipk(q**2)))
-        )
-        return energy(k), c
-
-    u, c = np.vectorize(one)(np.asarray(temperature, dtype=float))
-    return u[()], c[()]
+    The modulus satisfies 1 - kappa^2 = q'^2, with q' = 2 tanh^2(2K) - 1. Using
+    q' keeps the elliptic integrals accurate next to T_c, where kappa -> 1.
+    """
+    k = 1.0 / np.asarray(temperature, dtype=float)
+    s, c = np.sinh(2 * k), np.cosh(2 * k)
+    coth = c / s
+    qp = (s**2 - 1.0) / c**2
+    ell_k, ell_e = ellipkm1(qp**2), ellipe(1.0 - qp**2)
+    u = -coth * (1.0 + 2.0 / np.pi * qp * ell_k)
+    heat = (
+        2.0
+        / np.pi
+        * (k * coth) ** 2
+        * (2.0 * ell_k - 2.0 * ell_e - (1.0 - qp) * (np.pi / 2 + qp * ell_k))
+    )
+    return u[()], heat[()]
 
 
 def kaufman(temperature, n, m):
